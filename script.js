@@ -540,76 +540,53 @@ function resizeField() {
   canvas.width = Math.round(fieldWidth * ratio);
   canvas.height = Math.round(fieldHeight * ratio);
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  const amount = Math.min(76, Math.max(24, Math.round((fieldWidth * fieldHeight) / 21000)));
+  const amount = Math.min(140, Math.max(44, Math.round((fieldWidth * fieldHeight) / 9000)));
   particles = Array.from({ length: amount }, () => ({
     x: Math.random() * fieldWidth,
     y: Math.random() * fieldHeight,
-    vx: (Math.random() - .5) * .23,
-    vy: (Math.random() - .5) * .23,
-    r: Math.random() * 1.45 + .45,
-    amber: Math.random() > .83
+    vx: (Math.random() - .5) * .12,
+    vy: (Math.random() - .5) * .12,
+    r: Math.random() * .65 + .24,
+    phase: Math.random() * Math.PI * 2,
+    teal: Math.random() > .72
   }));
   drawField();
 }
 
 function drawField() {
   context.clearRect(0, 0, fieldWidth, fieldHeight);
-  const maxLink = fieldWidth < 680 ? 82 : 112;
-  particles.forEach((particle, i) => {
+  const now = performance.now();
+  particles.forEach(particle => {
     if (!reducedMotion.matches) {
       const dx = pointer.x - particle.x;
       const dy = pointer.y - particle.y;
-      const d2 = dx * dx + dy * dy;
-      if (d2 < 44100 && d2 > 1) {
-        const distance = Math.sqrt(d2);
-        const force = (1 - distance / 210) * .008;
+      const distance = Math.hypot(dx, dy);
+      if (distance < 230 && distance > 1) {
+        const force = (1 - distance / 230) * .0022;
         particle.vx += (dx / distance) * force;
         particle.vy += (dy / distance) * force;
       }
       particle.x += particle.vx;
       particle.y += particle.vy;
-      particle.vx *= .992;
-      particle.vy *= .992;
-      if (particle.x < -5) particle.x = fieldWidth + 5;
-      if (particle.x > fieldWidth + 5) particle.x = -5;
-      if (particle.y < -5) particle.y = fieldHeight + 5;
-      if (particle.y > fieldHeight + 5) particle.y = -5;
+      particle.vx *= .993;
+      particle.vy *= .993;
+      if (particle.x < -3) particle.x = fieldWidth + 3;
+      if (particle.x > fieldWidth + 3) particle.x = -3;
+      if (particle.y < -3) particle.y = fieldHeight + 3;
+      if (particle.y > fieldHeight + 3) particle.y = -3;
     }
-    const cursorDx = pointer.x - particle.x;
-    const cursorDy = pointer.y - particle.y;
-    const cursorDistance = Math.sqrt(cursorDx * cursorDx + cursorDy * cursorDy);
-    const proximity = Math.max(0, 1 - cursorDistance / 190);
-    const color = particle.amber ? '24,245,192' : '21,159,255';
+    const distance = Math.hypot(pointer.x - particle.x, pointer.y - particle.y);
+    const proximity = Math.max(0, 1 - distance / 190);
+    const shimmer = .5 + Math.sin(now * .0012 + particle.phase) * .5;
+    const color = particle.teal ? '24,245,192' : '96,190,255';
     context.beginPath();
-    context.fillStyle = `rgba(${color},${Math.min(.96, (particle.amber ? .52 : .43) + proximity * .48)})`;
-    context.shadowColor = `rgba(${color},.7)`;
-    context.shadowBlur = 8 + proximity * 20;
-    context.arc(particle.x, particle.y, particle.r + proximity * 1.2, 0, Math.PI * 2);
+    context.fillStyle = `rgba(${color},${.23 + shimmer * .29 + proximity * .18})`;
+    context.shadowColor = `rgba(${color},.8)`;
+    context.shadowBlur = 1.5 + shimmer * 3.5 + proximity * 4;
+    context.arc(particle.x, particle.y, particle.r * (.8 + shimmer * .25) + proximity * .14, 0, Math.PI * 2);
     context.fill();
-    context.shadowBlur = 0;
-    for (let j = i + 1; j < particles.length; j++) {
-      const other = particles[j];
-      const dx = other.x - particle.x;
-      const dy = other.y - particle.y;
-      const d = Math.sqrt(dx * dx + dy * dy);
-      if (d < maxLink) {
-        context.beginPath();
-        context.strokeStyle = `rgba(45,190,197,${(1 - d / maxLink) * .14})`;
-        context.lineWidth = .6;
-        context.moveTo(particle.x, particle.y);
-        context.lineTo(other.x, other.y);
-        context.stroke();
-      }
-    }
-    if (cursorDistance < 150) {
-      context.beginPath();
-      context.strokeStyle = `rgba(24,245,192,${(1 - cursorDistance / 150) * .24})`;
-      context.lineWidth = .75;
-      context.moveTo(particle.x, particle.y);
-      context.lineTo(pointer.x, pointer.y);
-      context.stroke();
-    }
   });
+  context.shadowBlur = 0;
   if (!reducedMotion.matches) fieldFrame = requestAnimationFrame(drawField);
 }
 window.addEventListener('pointermove', event => { pointer = { x: event.clientX, y: event.clientY }; }, { passive: true });
