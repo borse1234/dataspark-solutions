@@ -230,13 +230,6 @@ h1, h2, h3, p { margin-top: 0; }
 .founder-label { right: 16px; bottom: 15px; }.founder-corner { top: 15px; left: 16px; }
 .founder-copy h2 { margin: 9px 0 18px; font-size: clamp(34px,4vw,47px); font-weight: 600; letter-spacing: -.068em; }
 .founder-copy > p { max-width: 490px; margin-bottom: 13px; color: var(--muted); font-size: 11px; line-height: 1.95; }
-.founder-copy .text-link { margin-top: 8px; font-size: 10px; }
-.founder-contact { display: grid; gap: 7px; margin-top: 22px; }
-.founder-contact a { display: grid; grid-template-columns: 82px minmax(0,1fr) 16px; gap: 10px; align-items: center; padding: 9px 10px; border: 1px solid var(--line); background: color-mix(in srgb,var(--surface) 72%,transparent); transition: border-color .2s,background .2s; }
-.founder-contact a:hover { border-color: color-mix(in srgb,var(--cyan) 58%,var(--line)); background: color-mix(in srgb,var(--cyan) 5%,var(--surface)); }
-.founder-contact a > span { color: var(--quiet); font: 7px var(--font-mono); letter-spacing: .12em; }
-.founder-contact strong { min-width: 0; overflow-wrap: anywhere; color: var(--ink); font-size: 9px; font-weight: 700; }
-.founder-contact b { color: var(--cyan); font-size: 11px; font-weight: 400; text-align: right; }
 .principles { padding-block: 78px 80px; border-top: 1px solid var(--line); }
 .principle-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 35px; }
 .principle-card { min-height: 180px; padding: 20px; border: 1px solid var(--line); background: var(--surface); }
@@ -266,7 +259,14 @@ h1, h2, h3, p { margin-top: 0; }
 .contact-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 10%; align-items: center; min-height: min(690px,calc(100vh - 170px)); padding-block: 72px; }
 .contact-copy h1 { margin-block: 20px 16px; font-size: clamp(48px,6.1vw,73px); }
 .contact-copy > p { max-width: 510px; }
-.contact-copy .contact-button { margin-top: 24px; }
+.contact-methods { display: grid; max-width: 540px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 23px; }
+.contact-method { display: grid; min-width: 0; min-height: 58px; grid-template-columns: 29px minmax(0,1fr) 12px; gap: 9px; align-items: center; padding: 9px; border: 1px solid var(--line); background: color-mix(in srgb,var(--surface) 78%,transparent); transition: border-color .2s,background .2s,transform .2s; }
+.contact-method:hover { transform: translateY(-2px); border-color: color-mix(in srgb,var(--cyan) 58%,var(--line)); background: color-mix(in srgb,var(--cyan) 5%,var(--surface)); }
+.contact-method-icon { display: grid; width: 29px; height: 29px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--cyan); font-size: 12px; place-items: center; }
+.contact-method-copy { display: grid; min-width: 0; gap: 4px; }
+.contact-method-copy > span { color: var(--quiet); font: 7px var(--font-mono); letter-spacing: .12em; }
+.contact-method-copy strong { color: var(--ink); font-size: 9px; font-weight: 700; overflow-wrap: anywhere; }
+.contact-method-arrow { color: var(--cyan); font-size: 11px; font-weight: 400; text-align: right; }
 .contact-copy .contact-small { margin: 12px 0 0; color: var(--quiet); font-size: 9px; }
 .contact-panel { position: relative; padding: 28px; overflow: hidden; border: 1px solid var(--line-strong); background: radial-gradient(ellipse at 90% 0%,rgba(13,135,234,.18),transparent 47%),var(--surface); }
 .contact-panel-kicker { display: block; margin-bottom: 18px; }
