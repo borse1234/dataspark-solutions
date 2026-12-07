@@ -106,7 +106,7 @@ h1, h2, h3, p { margin-top: 0; }
 .caption-divider { color: var(--quiet); }
 .visual-caption-bottom { bottom: 41px; left: 39px; }
 .caption-cross { color: var(--amber); font-size: 12px; }
-.crystal-stage { position: relative; z-index: 1; display: grid; width: min(100%,590px); aspect-ratio: 1; touch-action: pan-y; cursor: crosshair; place-items: center; }
+.crystal-stage { position: relative; z-index: 1; display: grid; width: min(100%,590px); aspect-ratio: 1; touch-action: pan-y; cursor: ew-resize; place-items: center; }
 .crystal-stage:focus-visible { outline: 1px solid var(--blue); outline-offset: -21px; border-radius: 50%; }
 .crystal-art { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 25px 35px rgba(0,0,0,.26)); }
 .orbit { position: absolute; z-index: -1; width: 85%; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; pointer-events: none; }

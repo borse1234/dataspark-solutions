@@ -312,6 +312,10 @@ let crystalDpr = 1;
 let crystalFrame = 0;
 let crystalLastTime = 0;
 let crystalRotation = 0;
+let crystalRotationTarget = 0;
+let crystalSpinVelocity = 0;
+let crystalLastPointer = null;
+let crystalPointerMovedAt = 0;
 let crystalPointer = { x: 0, y: 0 };
 let crystalTilt = { x: 0, y: 0 };
 let crystalKeyboard = { x: 0, y: 0 };
@@ -478,10 +482,19 @@ function drawCrystalFrame() {
 }
 function renderCrystal(now) {
   if (document.hidden) { crystalFrame = 0; return; }
-  if (crystalLastTime && !reducedMotion.matches) crystalRotation += Math.min(.05, (now - crystalLastTime) / 1000) * Math.PI * 2 / 20;
+  const deltaTime = crystalLastTime ? Math.min(.05, Math.max(0, (now - crystalLastTime) / 1000)) : 0;
+  if (deltaTime && !reducedMotion.matches) {
+    crystalRotationTarget += deltaTime * Math.PI * 2 / 24;
+    if (now - crystalPointerMovedAt > 70) {
+      crystalRotationTarget += crystalSpinVelocity * deltaTime;
+      crystalSpinVelocity *= Math.exp(-12 * deltaTime);
+    }
+    crystalRotation += (crystalRotationTarget - crystalRotation) * (1 - Math.exp(-18 * deltaTime));
+    const tiltEase = 1 - Math.exp(-9 * deltaTime);
+    crystalTilt.x += (crystalPointer.y * -.24 - crystalTilt.x) * tiltEase;
+    crystalTilt.y += (crystalPointer.x * .28 - crystalTilt.y) * tiltEase;
+  }
   crystalLastTime = now;
-  crystalTilt.x += (crystalPointer.y * -.24 - crystalTilt.x) * .075;
-  crystalTilt.y += (crystalPointer.x * .28 - crystalTilt.y) * .075;
   drawCrystalFrame();
   crystalFrame = reducedMotion.matches ? 0 : requestAnimationFrame(renderCrystal);
 }
@@ -501,13 +514,31 @@ function resizeCrystal() {
   crystalContext.setTransform(crystalDpr, 0, 0, crystalDpr, 0, 0);
   startCrystalAnimation();
 }
+stage.addEventListener('pointerenter', event => {
+  crystalLastPointer = { x: event.clientX, time: performance.now() };
+});
 stage.addEventListener('pointermove', event => {
   const bounds = stage.getBoundingClientRect();
+  const now = performance.now();
+  if (crystalLastPointer) {
+    const deltaX = event.clientX - crystalLastPointer.x;
+    const deltaTime = Math.max(.016, (now - crystalLastPointer.time) / 1000);
+    const angleDelta = deltaX / bounds.width * Math.PI * 7;
+    crystalRotationTarget += angleDelta;
+    crystalSpinVelocity = Math.max(-Math.PI * 8, Math.min(Math.PI * 8, angleDelta / deltaTime));
+  }
+  crystalLastPointer = { x: event.clientX, time: now };
+  crystalPointerMovedAt = now;
   crystalPointer.x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
   crystalPointer.y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
-  if (reducedMotion.matches) { crystalTilt = { x: crystalPointer.y * -.24, y: crystalPointer.x * .28 }; drawCrystalFrame(); }
+  if (reducedMotion.matches) {
+    crystalRotation = crystalRotationTarget;
+    crystalTilt = { x: crystalPointer.y * -.24, y: crystalPointer.x * .28 };
+    drawCrystalFrame();
+  }
 });
 stage.addEventListener('pointerleave', () => {
+  crystalLastPointer = null;
   crystalPointer = { x: 0, y: 0 };
   if (reducedMotion.matches) { crystalTilt = { x: 0, y: 0 }; drawCrystalFrame(); }
 });
