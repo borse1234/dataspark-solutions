@@ -551,13 +551,13 @@ function resizeField() {
     r: Math.random() * 1.45 + .45,
     amber: Math.random() > .83
   }));
-  const crystalCount = Math.max(4, Math.min(9, Math.round((fieldWidth * fieldHeight) / 165000)));
+  const crystalCount = Math.max(5, Math.min(11, Math.round((fieldWidth * fieldHeight) / 120000)));
   backgroundCrystals = Array.from({ length: crystalCount }, () => ({
     x: Math.random() * fieldWidth,
     y: Math.random() * fieldHeight,
     vx: (Math.random() - .5) * .19,
     vy: (Math.random() - .5) * .16,
-    size: 18 + Math.random() * 25,
+    size: 26 + Math.random() * 34,
     rotation: Math.random() * Math.PI * 2,
     spin: (Math.random() - .5) * .008,
     tilt: (Math.random() - .5) * .36,
@@ -624,22 +624,22 @@ function drawBackgroundCrystal(crystal, time) {
   const nearby = hasPointer ? Math.max(0, 1 - Math.hypot(pointer.x - crystal.x, pointer.y - crystal.y) / 230) : 0;
   const color = crystal.hue;
   const ctx = context;
-  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * 1.9);
-  glow.addColorStop(0, `hsla(${color},100%,65%,${.05 + nearby * .08})`);
+  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * 2.2);
+  glow.addColorStop(0, `hsla(${color},100%,68%,${.09 + nearby * .12})`);
   glow.addColorStop(1, `hsla(${color},100%,55%,0)`);
   ctx.fillStyle = glow;
-  ctx.beginPath(); ctx.arc(cx, cy, size * 1.9, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, size * 2.2, 0, Math.PI * 2); ctx.fill();
   rendered.forEach(face => {
     ctx.beginPath();
     ctx.moveTo(face.points[0].x, face.points[0].y);
     ctx.lineTo(face.points[1].x, face.points[1].y);
     ctx.lineTo(face.points[2].x, face.points[2].y);
     ctx.closePath();
-    const opacity = face.nz > 0 ? .13 + face.diffuse * .11 + nearby * .09 : .035 + nearby * .035;
-    ctx.fillStyle = `hsla(${color + Math.max(0, face.nz) * 13},95%,${38 + face.diffuse * 34}%,${opacity})`;
+    const opacity = face.nz > 0 ? .2 + face.diffuse * .16 + nearby * .11 : .075 + nearby * .05;
+    ctx.fillStyle = `hsla(${color + Math.max(0, face.nz) * 13},98%,${43 + face.diffuse * 34}%,${opacity})`;
     ctx.fill();
-    ctx.strokeStyle = `hsla(${color + 8},100%,78%,${.14 + face.diffuse * .14 + nearby * .18})`;
-    ctx.lineWidth = .7;
+    ctx.strokeStyle = `hsla(${color + 8},100%,82%,${.28 + face.diffuse * .2 + nearby * .2})`;
+    ctx.lineWidth = .9;
     ctx.stroke();
   });
 }
