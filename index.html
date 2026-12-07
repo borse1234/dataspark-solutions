@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#03090d" />
+    <meta name="description" content="DataSpark Solutions makes business data easier to trust and act on with analytics, dashboards, automation, and practical AI." />
+    <title>DataSpark Solutions — Make data move you forward</title>
+    <link rel="icon" type="image/svg+xml" href="assets/dataspark-symbol.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <canvas class="data-field" id="data-field" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="#home" data-route="home" aria-label="DataSpark Solutions home">
+          <img class="brand-symbol" src="assets/dataspark-symbol.svg" alt="" />
+          <span class="brand-wordmark"><span>Data<span class="word-blue">Spark</span></span><small>Solutions</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#home" data-route="home">Home</a>
+          <a href="#projects" data-route="projects">Projects</a>
+          <a href="#services" data-route="services">Services</a>
+          <a href="#skills" data-route="skills">Skills</a>
+          <a href="#about" data-route="about">About</a>
+          <a href="#pricing" data-route="pricing">Pricing</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+            <svg class="theme-icon" viewBox="0 0 20 20" aria-hidden="true"><circle class="sun-core" cx="10" cy="10" r="3.5"/><path class="sun-rays" d="M10 1.5v2m0 13v2m8.5-8.5h-2m-13 0h-2m14.5-6-1.4 1.4M5.4 14.6 4 16m12 0-1.4-1.4M5.4 5.4 4 4"/><path class="moon" d="M16.5 12.5A7 7 0 0 1 7.6 3.6a7 7 0 1 0 8.9 8.9Z"/></svg>
+            <span>Light mode</span>
+          </button>
+          <a class="button button-small button-primary" href="#contact" data-route="contact">Start a project <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <section class="page-view page-home is-active" data-page="home" aria-labelledby="home-title">
+          <div class="hero section-wrap">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> DATA, DESIGNED FOR DECISIONS</div>
+              <h1 id="home-title">Turn complex data into your <span class="gradient-text">clearest next move.</span></h1>
+              <p class="hero-intro">Dashboards, analytics, automation, and practical AI—shaped around the way your business actually works.</p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#services" data-route="services">Explore our services <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="#projects" data-route="projects">Explore demo work <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="hero-note"><span class="note-line"></span><span>Thoughtful analysis. Useful outcomes. A real person to work with.</span></div>
+            </div>
+
+            <div class="hero-visual" aria-label="A faceted crystal that continuously rotates in 3D. Pointer movement shifts its light and angle." role="group">
+              <div class="visual-caption visual-caption-top"><span class="caption-indicator"></span> INSIGHT ENGINE <span class="caption-divider">/</span> 360° ROTATION</div>
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+              <div class="sparkle sparkle-one">✳</div><div class="sparkle sparkle-two">✧</div><div class="sparkle sparkle-three">✳</div>
+              <div class="crystal-stage" id="crystal-stage" tabindex="0" role="img" aria-label="Continuously rotating faceted crystal. Move the pointer to shift its light, or use arrow keys to adjust its angle." aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home">
+                <canvas class="crystal-art" id="crystal-canvas" aria-hidden="true">Your browser does not support the interactive crystal.</canvas>
+              </div>
+              <div class="visual-caption visual-caption-bottom"><span class="caption-cross">+</span> POINTER-RESPONSIVE LIGHT <span class="caption-divider">·</span> FACETED GLASS</div>
+              <div class="visual-chip"><span class="chip-spark">✦</span><span>Clarity, in motion.</span></div>
+            </div>
+            <a class="scroll-cue" href="#services" data-route="services"><span></span> EXPLORE THE STUDIO</a>
+          </div>
+
+          <section class="toolbelt" aria-label="Tools and technologies">
+            <div class="toolbelt-label">TOOLS THAT FIT YOUR WORKFLOW</div>
+            <div class="tool-list" role="group" aria-label="Choose a tool to see what it can do">
+              <button class="tool-skill is-selected" type="button" data-tool-select="excel" aria-pressed="true">Excel</button>
+              <button class="tool-skill" type="button" data-tool-select="sheets" aria-pressed="false">Google Sheets</button>
+              <button class="tool-skill" type="button" data-tool-select="powerbi" aria-pressed="false">Power BI</button>
+              <button class="tool-skill" type="button" data-tool-select="python" aria-pressed="false">Python</button>
+              <button class="tool-skill" type="button" data-tool-select="sql" aria-pressed="false">SQL</button>
+              <button class="tool-skill" type="button" data-tool-select="ai" aria-pressed="false">AI / ML</button>
+            </div>
+          </section>
+
+          <section class="tool-explorer section-wrap" aria-label="What each tool can do">
+            <div class="tool-explorer-intro"><div class="eyebrow"><span class="eyebrow-dot"></span> A QUICK LOOK AT THE TOOLKIT</div><h2>Choose a tool.<br /><span class="muted-heading">See the kind of work.</span></h2><p>Short examples show how each skill can turn everyday data into a useful next step.</p></div>
+            <article class="tool-explorer-panel" aria-live="polite">
+              <div class="tool-explorer-copy"><span class="demo-kicker" data-tool-kicker>SPREADSHEETS / QUICK ANALYSIS</span><h3 data-tool-title>Excel</h3><p data-tool-description>Organize tables, summarize trends, and create clear reports with formulas, pivots, and charts.</p><div class="tool-workflow"><span>TYPICAL FLOW</span><strong data-tool-workflow>Organize → calculate → visualize</strong></div></div>
+              <div class="tool-example-card"><div class="tool-example-topline"><span data-tool-chart-title>MONTHLY SALES BY CATEGORY</span><span data-tool-chart-type>BAR CHART</span></div><div class="tool-example-metric"><span data-tool-metric-label>DEMO TOTAL</span><strong data-tool-metric>₹2.4L</strong><small data-tool-metric-note>Illustrative sample value</small></div><div class="tool-example-chart" role="img" aria-label="Illustrative Excel bar chart" data-tool-chart><i data-tool-bar style="--bar:42%"></i><i data-tool-bar style="--bar:68%"></i><i data-tool-bar style="--bar:54%"></i><i data-tool-bar style="--bar:82%"></i><i data-tool-bar style="--bar:100%"></i></div><div class="tool-example-axis"><span data-tool-axis>Jan</span><span data-tool-axis>Feb</span><span data-tool-axis>Mar</span><span data-tool-axis>Apr</span><span data-tool-axis>May</span></div><div class="tool-example-caption"><span data-tool-example>Example: a simple monthly sales summary.</span><span>DEMO DATA</span></div></div>
+            </article>
+          </section>
+
+          <section class="home-services section-wrap">
+            <div class="section-heading reveal">
+              <div><div class="eyebrow"><span class="eyebrow-dot"></span> THE WORK, MADE USEFUL</div><h2>From raw inputs<br />to <span class="muted-heading">clear insight.</span></h2></div>
+              <p>Start with the business question. We’ll help you find the right data work to answer it.</p>
+            </div>
+            <div class="home-service-grid">
+              <a class="home-service-card reveal" href="#services" data-route="services"><span class="home-card-index">01 / UNDERSTAND</span><span class="home-card-icon">⌁</span><h3>See the whole picture</h3><p>Bring key metrics into dashboards and reports your team can actually use.</p><span class="home-card-arrow">↗</span></a>
+              <a class="home-service-card reveal reveal-delay-sm" href="#services" data-route="services"><span class="home-card-index">02 / GET READY</span><span class="home-card-icon">◇</span><h3>Make data dependable</h3><p>Clean, structure, and prepare data before it starts driving decisions.</p><span class="home-card-arrow">↗</span></a>
+              <a class="home-service-card reveal reveal-delay" href="#services" data-route="services"><span class="home-card-index">03 / MOVE FASTER</span><span class="home-card-icon">✳</span><h3>Make room for better work</h3><p>Automate recurring tasks and explore AI where it can solve a real need.</p><span class="home-card-arrow">↗</span></a>
+            </div>
+            <div class="home-bottom-link"><a class="text-link" href="#services" data-route="services">See all services <span aria-hidden="true">→</span></a></div>
+          </section>
+          <section class="home-cta section-wrap reveal"><div><div class="eyebrow"><span class="eyebrow-dot"></span> READY WHEN YOU ARE</div><h2>Have a question behind the numbers?</h2></div><a class="button button-primary" href="#contact" data-route="contact">Let’s talk it through <span aria-hidden="true">↗</span></a></section>
+        </section>
+
+        <section class="page-view inner-page projects-page" data-page="projects" aria-labelledby="projects-title" hidden>
+          <div class="page-intro section-wrap"><div class="eyebrow"><span class="eyebrow-dot"></span> PROJECTS / INTERACTIVE DEMO LAB</div><h1 id="projects-title">Explore the work<br /><span class="gradient-text">before you imagine it.</span></h1><p>Illustrative sample projects showing how DataSpark services can look in practice. The figures and records below are demo data, not client results.</p></div>
+          <section class="project-lab section-wrap" aria-label="Interactive project demos">
+            <div class="project-toolbar"><div class="project-filter-label"><span class="live-dot"></span> FILTER THE DEMO LAB</div><div class="project-filters" role="group" aria-label="Filter demo projects">
+              <button class="project-filter is-selected" type="button" data-project-filter="all" aria-pressed="true">All demos <span>08</span></button>
+              <button class="project-filter" type="button" data-project-filter="dashboard" aria-pressed="false">Dashboards</button>
+              <button class="project-filter" type="button" data-project-filter="data-prep" aria-pressed="false">Data prep</button>
+              <button class="project-filter" type="button" data-project-filter="automation" aria-pressed="false">Automation</button>
+              <button class="project-filter" type="button" data-project-filter="ai" aria-pressed="false">AI / ML</button>
+              <button class="project-filter" type="button" data-project-filter="report" aria-pressed="false">Reporting</button>
+            </div></div>
+            <div class="demo-grid">
+              <article class="demo-card demo-card-wide reveal" data-category="dashboard analytics">
+                <div class="demo-card-head"><div><span class="demo-kicker">01 / POWER BI STYLE</span><h2>Retail sales pulse</h2></div><span class="demo-badge">DASHBOARD</span></div>
+                <div class="dashboard-shell sales-dashboard">
+                  <div class="dashboard-topline"><span>SALES OVERVIEW <i>● INTERACTIVE DEMO</i></span><label>PERIOD <select data-sales-period aria-label="Select sales demo period"><option value="month">This month</option><option value="quarter">This quarter</option><option value="week">This week</option></select></label></div>
+                  <div class="dashboard-kpis"><div><span>REVENUE</span><strong data-sales-revenue>₹8.42L</strong><small class="positive">↗ 12.8%</small></div><div><span>ORDERS</span><strong data-sales-orders>1,284</strong><small>demo records</small></div><div><span>AVG. ORDER</span><strong data-sales-average>₹656</strong><small class="positive">↗ 4.2%</small></div></div>
+                  <div class="chart-panel"><div class="chart-title"><span>REVENUE TREND</span><span>Illustrative data</span></div><div class="bar-chart sales-bars" role="img" aria-label="Illustrative demo revenue trend by week"><i style="--bar:44%" title="Week 1"></i><i style="--bar:62%" title="Week 2"></i><i style="--bar:55%" title="Week 3"></i><i style="--bar:76%" title="Week 4"></i><i style="--bar:68%" title="Week 5"></i><i style="--bar:91%" title="Week 6"></i><i style="--bar:84%" title="Week 7"></i><i style="--bar:100%" title="Week 8"></i></div><div class="chart-axis"><span>WEEK 01</span><span>WEEK 08</span></div></div>
+                </div>
+                <div class="demo-card-foot"><span>Excel · Power BI · KPI design</span><a href="#services" data-route="services">Related service ↗</a></div>
+              </article>
+
+              <article class="demo-card reveal reveal-delay-sm" data-category="data-prep">
+                <div class="demo-card-head"><div><span class="demo-kicker">02 / PYTHON + PANDAS</span><h2>Data quality cockpit</h2></div><span class="demo-badge">DATA PREP</span></div>
+                <div class="quality-dashboard">
+                  <div class="quality-score"><div class="quality-ring"><strong data-quality-score>72</strong><small>/100</small></div><span>DATA QUALITY<br />SCORE</span></div>
+                  <div class="quality-checks"><div><span>Duplicate rows</span><strong data-duplicates>14</strong></div><div><span>Missing values</span><strong data-missing>8.6%</strong></div><div><span>Format issues</span><strong data-formats>23</strong></div></div>
+                  <div class="quality-sample"><span>RAW SAMPLE</span><code>cust_044 · mumbai · 12/04/26 · 8,5O0</code><span class="cleaned-row" data-cleaned-row hidden>Customer 044 · Mumbai · 2026-04-12 · 8,500</span></div>
+                </div>
+                <button class="demo-action" type="button" data-run-cleanup>Run cleanup preview <span>↗</span></button><p class="demo-status" data-cleanup-status aria-live="polite">Synthetic rows · preview only</p>
+                <div class="demo-card-foot"><span>Excel · Python · Pandas</span><a href="#services" data-route="services">Related service ↗</a></div>
+              </article>
+
+              <article class="demo-card reveal" data-category="report dashboard">
+                <div class="demo-card-head"><div><span class="demo-kicker">03 / MONTHLY REPORTING</span><h2>Finance snapshot</h2></div><span class="demo-badge">REPORT</span></div>
+                <div class="finance-dashboard"><div class="finance-total"><span>MONTH-END REVENUE</span><strong>₹12.6L</strong><small>Demo reporting pack · April</small></div><div class="finance-chart" aria-label="Demo monthly revenue and costs"><div class="finance-col"><i style="--bar:68%"></i><i class="cost-bar" style="--bar:38%"></i><span>JAN</span></div><div class="finance-col"><i style="--bar:82%"></i><i class="cost-bar" style="--bar:43%"></i><span>FEB</span></div><div class="finance-col"><i style="--bar:59%"></i><i class="cost-bar" style="--bar:36%"></i><span>MAR</span></div><div class="finance-col"><i style="--bar:100%"></i><i class="cost-bar" style="--bar:48%"></i><span>APR</span></div><div class="finance-legend"><i></i>Revenue <i class="legend-cost"></i>Costs</div></div></div>
+                <div class="demo-card-foot"><span>Excel · PowerPoint · Monthly reports</span><a href="#services" data-route="services">Related service ↗</a></div>
+              </article>
+
+              <article class="demo-card reveal reveal-delay-sm" data-category="automation">
+                <div class="demo-card-head"><div><span class="demo-kicker">04 / GOOGLE SHEETS</span><h2>Reconciliation flow</h2></div><span class="demo-badge">AUTOMATION</span></div>
+                <div class="workflow-dashboard"><div class="workflow-step is-done"><span>01</span><div><strong>Import daily rows</strong><small>Sample sheet connected</small></div><i>✓</i></div><div class="workflow-step"><span>02</span><div><strong>Match transactions</strong><small data-workflow-match>Waiting to run</small></div><i data-workflow-match-icon>○</i></div><div class="workflow-step"><span>03</span><div><strong>Build summary report</strong><small data-workflow-report>No report generated</small></div><i data-workflow-report-icon>○</i></div></div>
+                <button class="demo-action" type="button" data-run-workflow>Run sample workflow <span>↗</span></button><p class="demo-status" data-workflow-status aria-live="polite">Runs only in this browser demo</p>
+                <div class="demo-card-foot"><span>Sheets · Apps Script · Reporting</span><a href="#services" data-route="services">Related service ↗</a></div>
+              </article>
+
+              <article class="demo-card reveal" data-category="ai analytics">
+                <div class="demo-card-head"><div><span class="demo-kicker">05 / CONCEPT PROTOTYPE</span><h2>Demand forecast explorer</h2></div><span class="demo-badge demo-badge-ai">AI / ML</span></div>
+                <div class="forecast-dashboard"><div class="forecast-summary"><span>NEXT-PERIOD DEMAND</span><strong data-forecast-value>1,240</strong><small>illustrative units</small></div><div class="forecast-chart"><i style="--bar:35%"></i><i style="--bar:45%"></i><i style="--bar:41%"></i><i style="--bar:58%"></i><i style="--bar:64%"></i><i style="--bar:76%"></i><i class="forecast-prediction" style="--bar:86%"></i></div><label class="forecast-control">Adjust demand signal <input type="range" min="-20" max="20" value="0" data-forecast-range /><span data-forecast-change>Base case · 0%</span></label></div>
+                <p class="demo-note">Concept preview only. A real model needs agreed data, evaluation, and validation.</p>
+                <div class="demo-card-foot"><span>Python · Forecasting · Use-case scoping</span><a href="#services" data-route="services">Related service ↗</a></div>
+              </article>
+
+              <article class="demo-card reveal reveal-delay-sm" data-category="dashboard analytics">
+                <div class="demo-card-head"><div><span class="demo-kicker">06 / BUSINESS ANALYTICS</span><h2>Operations signal board</h2></div><span class="demo-badge">ANALYTICS</span></div>
+                <div class="operations-dashboard"><div class="ops-kpi"><span>ON-TIME RATE</span><strong>94.2%</strong><small class="positive">+3.1 pts</small></div><div class="ops-kpi"><span>OPEN TASKS</span><strong>28</strong><small>7 need review</small></div><div class="ops-sparkline" aria-label="Illustrative weekly operations trend"><svg viewBox="0 0 340 100" role="img" aria-label="Operations trend line rising over eight periods"><defs><linearGradient id="ops-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#15E6B1" stop-opacity=".3"/><stop offset="1" stop-color="#15E6B1" stop-opacity="0"/></linearGradient></defs><path d="M0 79 48 67 96 72 145 43 193 54 242 31 291 38 340 12V100H0Z" fill="url(#ops-fill)"/><path d="M0 79 48 67 96 72 145 43 193 54 242 31 291 38 340 12" fill="none" stroke="#18F5C0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><span>WEEKLY TREND</span><span>DEMO DATA</span></div></div></div>
+                <div class="demo-card-foot"><span>SQL · KPI design · Power BI</span><a href="#services" data-route="services">Related service ↗</a></div>
+              </article>
+
+              <article class="demo-card reveal" data-category="dashboard analytics" data-chart-card>
+                <div class="demo-card-head"><div><span class="demo-kicker">07 / SEGMENT ANALYSIS</span><h2>Customer mix explorer</h2></div><span class="demo-badge">DASHBOARD</span></div>
+                <div class="segment-dashboard"><div class="segment-donut" role="img" aria-label="Illustrative customer segment mix: returning 38 percent, new 31 percent, at risk 18 percent, other 13 percent"><div class="segment-center"><strong data-segment-value>38%</strong><span data-segment-name>Returning</span></div></div><div class="segment-legend" role="group" aria-label="Choose a customer segment">
+                  <button type="button" data-segment-choice="returning" data-segment-value-label="38%" class="is-selected" aria-pressed="true"><i class="segment-color segment-a"></i><span>Returning</span><strong>38%</strong></button>
+                  <button type="button" data-segment-choice="new" data-segment-value-label="31%" aria-pressed="false"><i class="segment-color segment-b"></i><span>New</span><strong>31%</strong></button>
+                  <button type="button" data-segment-choice="at-risk" data-segment-value-label="18%" aria-pressed="false"><i class="segment-color segment-c"></i><span>At risk</span><strong>18%</strong></button>
+                  <button type="button" data-segment-choice="other" data-segment-value-label="13%" aria-pressed="false"><i class="segment-color segment-d"></i><span>Other</span><strong>13%</strong></button>
+                </div></div><p class="demo-note" data-segment-status aria-live="polite">Illustrative segment mix · synthetic sample of 600 records</p>
+                <div class="demo-card-foot"><span>Excel · SQL · Customer analytics</span><a href="#services" data-route="services">Related service ↗</a></div>
+              </article>
+
+              <article class="demo-card reveal reveal-delay-sm" data-category="dashboard report analytics" data-chart-card>
+                <div class="demo-card-head"><div><span class="demo-kicker">08 / CHANNEL PERFORMANCE</span><h2>Marketing mix report</h2></div><span class="demo-badge">REPORT</span></div>
+                <div class="channel-dashboard"><div class="channel-topline"><span>CHANNEL SHARE</span><div role="group" aria-label="Select channel measure"><button type="button" data-channel-mode="leads" class="is-selected" aria-pressed="true">Leads</button><button type="button" data-channel-mode="revenue" aria-pressed="false">Revenue</button></div></div>
+                  <div class="channel-row"><span>Search</span><div class="channel-track"><i data-channel-bar style="width:42%"></i></div><strong data-channel-value>42%</strong></div>
+                  <div class="channel-row"><span>Referral</span><div class="channel-track"><i data-channel-bar style="width:31%"></i></div><strong data-channel-value>31%</strong></div>
+                  <div class="channel-row"><span>Social</span><div class="channel-track"><i data-channel-bar style="width:27%"></i></div><strong data-channel-value>27%</strong></div>
+                  <div class="channel-summary"><span>DEMO PERIOD</span><strong data-channel-summary>Lead share by channel</strong><span>Sample data · not campaign results</span></div>
+                </div>
+                <div class="demo-card-foot"><span>Excel · Power BI · Monthly reporting</span><a href="#services" data-route="services">Related service ↗</a></div>
+              </article>
+            </div>
+            <p class="project-empty" data-project-empty hidden>No demos in this category yet.</p>
+          </section>
+          <section class="inline-cta section-wrap"><div><span class="eyebrow"><span class="eyebrow-dot"></span> YOUR DATA, YOUR CONTEXT</span><h2>Let’s shape a demo around your question.</h2></div><a class="button button-primary" href="#contact" data-route="contact">Discuss a project <span aria-hidden="true">↗</span></a></section>
+        </section>
+
+        <section class="page-view inner-page" data-page="services" aria-labelledby="services-title" hidden>
+          <div class="page-intro section-wrap"><div class="eyebrow"><span class="eyebrow-dot"></span> SERVICES / BUILT AROUND YOUR GOALS</div><h1 id="services-title">Make your next<br /><span class="gradient-text">move with clarity.</span></h1><p>Practical data work, scoped to your business question—from a clean spreadsheet to a more useful AI workflow.</p></div>
+          <section class="service-demo-strip section-wrap"><div class="service-demo-copy"><span class="demo-kicker">PREVIEW THE POSSIBILITIES</span><h2>See the work in motion.</h2><p>Explore illustrative dashboards, reporting, cleanup, automation, and AI prototypes.</p><a class="text-link" href="#projects" data-route="projects">Open the demo lab <span aria-hidden="true">→</span></a></div><div class="service-demo-preview" aria-hidden="true"><span>REVENUE</span><strong>₹8.42L</strong><div><i style="--bar:38%"></i><i style="--bar:56%"></i><i style="--bar:49%"></i><i style="--bar:76%"></i><i style="--bar:93%"></i><i style="--bar:100%"></i></div><small>ILLUSTRATIVE DASHBOARD DATA</small></div></section>
+          <div class="service-detail-grid section-wrap">
+            <article class="detail-card reveal"><div class="detail-card-top"><span>01</span><span class="detail-icon detail-blue">▥</span></div><h2>Dashboards &amp; reporting</h2><p>Give your important numbers a clear home. We shape spreadsheet and Power BI reports around the way you measure progress.</p><ul><li>Excel and Google Sheets dashboards</li><li>Power BI reports and visualizations</li><li>Monthly reporting layouts</li></ul><div class="detail-meta"><span>Excel</span><span>Sheets</span><span>Power BI</span></div></article>
+            <article class="detail-card reveal reveal-delay-sm"><div class="detail-card-top"><span>02</span><span class="detail-icon detail-cyan">◇</span></div><h2>Data cleaning &amp; preparation</h2><p>Get scattered files into a consistent shape so analysis starts from information you can trust.</p><ul><li>Clean and standardize spreadsheets</li><li>Organize tables for analysis</li><li>Prepare data with Python and Pandas</li></ul><div class="detail-meta"><span>Excel</span><span>Python</span><span>Pandas</span></div></article>
+            <article class="detail-card reveal"><div class="detail-card-top"><span>03</span><span class="detail-icon detail-amber">↗</span></div><h2>Spreadsheet automation</h2><p>Reduce repetitive spreadsheet work with simple, maintainable automations.</p><ul><li>Google Sheets workflows</li><li>Apps Script automations</li><li>Recurring update and report tasks</li></ul><div class="detail-meta"><span>Google Sheets</span><span>Apps Script</span></div></article>
+            <article class="detail-card reveal reveal-delay-sm"><div class="detail-card-top"><span>04</span><span class="detail-icon detail-violet">✳</span></div><h2>AI &amp; ML exploration</h2><p>Explore where AI or machine learning could support your work, starting with the use case and the data behind it.</p><ul><li>Use-case discovery and scope</li><li>Data readiness conversations</li><li>Small, focused proof-of-concept ideas</li></ul><div class="detail-meta"><span>AI / ML</span><span>Python</span><span>Data analysis</span></div></article>
+            <article class="detail-card reveal"><div class="detail-card-top"><span>05</span><span class="detail-icon detail-blue">◌</span></div><h2>Business analytics</h2><p>Connect your business questions to useful measures, clear visuals, and a practical next step.</p><ul><li>Metric and KPI definition</li><li>Exploratory analysis</li><li>Decision-ready summaries</li></ul><div class="detail-meta"><span>SQL</span><span>Visualization</span><span>Excel</span></div></article>
+            <article class="detail-card detail-card-feature reveal reveal-delay-sm"><div class="detail-card-top"><span>06 / A GOOD PLACE TO START</span><span class="detail-icon detail-amber">✦</span></div><h2>Not sure what you need yet?</h2><p>Bring us the file, the recurring task, or the question you’re trying to answer. We’ll help define a sensible first step and agree on scope together.</p><a class="text-link" href="#contact" data-route="contact">Start a conversation <span aria-hidden="true">→</span></a></article>
+          </div>
+          <section class="inline-cta section-wrap"><div><span class="eyebrow"><span class="eyebrow-dot"></span> CLEAR SCOPE, BEFORE THE WORK</span><h2>See the service guide and project ranges.</h2></div><a class="button button-secondary" href="#pricing" data-route="pricing">View pricing <span aria-hidden="true">↗</span></a></section>
+        </section>
+
+        <section class="page-view inner-page" data-page="skills" aria-labelledby="skills-title" hidden>
+          <div class="page-intro section-wrap"><div class="eyebrow"><span class="eyebrow-dot"></span> SKILLS / THE TOOLKIT</div><h1 id="skills-title">The right tool<br /><span class="gradient-text">for the right question.</span></h1><p>A flexible toolkit across spreadsheets, analytics, programming, visualization, and AI/ML exploration.</p></div>
+          <div class="skills-layout section-wrap">
+            <div class="skills-main reveal">
+              <div class="skill-category"><div class="skill-heading"><span class="skill-symbol">▥</span><div><span class="skill-kicker">01 / ANALYZE</span><h2>Analytics &amp; visualization</h2></div></div><div class="skill-pills"><span>Power BI</span><span>Data visualization</span><span>Business reporting</span><span>Excel dashboards</span></div></div>
+              <div class="skill-category"><div class="skill-heading"><span class="skill-symbol">⌘</span><div><span class="skill-kicker">02 / PREPARE</span><h2>Data &amp; programming</h2></div></div><div class="skill-pills"><span>Python</span><span>Pandas</span><span>SQL</span><span>Data cleaning</span></div></div>
+              <div class="skill-category"><div class="skill-heading"><span class="skill-symbol">⟳</span><div><span class="skill-kicker">03 / AUTOMATE</span><h2>Everyday workflows</h2></div></div><div class="skill-pills"><span>Google Sheets</span><span>Excel</span><span>Apps Script</span><span>Recurring reports</span></div></div>
+              <div class="skill-category"><div class="skill-heading"><span class="skill-symbol skill-spark">✳</span><div><span class="skill-kicker">04 / EXPLORE</span><h2>AI &amp; machine learning</h2></div></div><div class="skill-pills"><span>AI / ML concepts</span><span>Use-case discovery</span><span>Data readiness</span><span>Practical experimentation</span></div></div>
+            </div>
+            <aside class="skills-aside reveal reveal-delay"><span class="aside-orbit"></span><div class="aside-icon">✦</div><span class="skill-kicker">HOW WE CHOOSE</span><h2>Tools serve the work.</h2><p>We start with what you want to understand or improve, then choose a tool that fits your data, team, and workflow.</p><a class="text-link" href="#services" data-route="services">Explore services <span aria-hidden="true">→</span></a></aside>
+          </div>
+          <section class="skill-flow section-wrap reveal"><div class="eyebrow"><span class="eyebrow-dot"></span> FROM QUESTION TO NEXT STEP</div><div class="flow-steps"><div><span>01</span><h3>Frame the question</h3></div><i></i><div><span>02</span><h3>Prepare the data</h3></div><i></i><div><span>03</span><h3>Reveal the signal</h3></div><i></i><div><span>04</span><h3>Make it actionable</h3></div></div></section>
+        </section>
+
+        <section class="page-view inner-page" data-page="about" aria-labelledby="about-title" hidden>
+          <div class="page-intro section-wrap"><div class="eyebrow"><span class="eyebrow-dot"></span> ABOUT / A HUMAN APPROACH TO DATA</div><h1 id="about-title">Better data work<br /><span class="gradient-text">starts with listening.</span></h1><p>DataSpark Solutions helps businesses simplify their data and turn it into clear, useful direction.</p></div>
+          <div class="about-founder section-wrap">
+            <div class="founder-art reveal"><div class="founder-grid" aria-hidden="true"></div><div class="founder-photo-frame"><img src="assets/yash-borse.jpg" alt="Yash Borse, founder of DataSpark Solutions" width="793" height="793" decoding="async" /></div><span class="founder-label">FOUNDER / DATA / IMPACT</span><span class="founder-corner">DS—01</span></div>
+            <div class="founder-copy reveal reveal-delay"><span class="skill-kicker">THE FOUNDER</span><h2>Hi, I’m <span class="gradient-text">Yash Borse.</span></h2><p>I started DataSpark Solutions to help businesses make more of the information they already have. I work across dashboards, reports, analytics, and automation—with a growing focus on practical AI and machine learning.</p><p>My aim is straightforward: understand the problem first, make the data easier to work with, and leave you with a result you can use.</p><a class="text-link" href="https://www.instagram.com/dataspark_solutions/" target="_blank" rel="noopener noreferrer">Follow DataSpark on Instagram <span aria-hidden="true">↗</span></a>
+              <div class="founder-contact" aria-label="Contact DataSpark Solutions">
+                <a href="mailto:datasparksolutions08@gmail.com"><span>EMAIL</span><strong>datasparksolutions08@gmail.com</strong><b aria-hidden="true">↗</b></a>
+                <a href="tel:+9607282435"><span>PHONE</span><strong>+9607282435</strong><b aria-hidden="true">↗</b></a>
+                <a href="https://x.com/dataspark08?s=20" target="_blank" rel="noopener noreferrer"><span>X / TWITTER</span><strong>@dataspark08</strong><b aria-hidden="true">↗</b></a>
+              </div>
+            </div>
+          </div>
+          <section class="principles section-wrap"><div class="section-heading reveal"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HOW WE WORK</div><h2>Clarity at every<br /><span class="muted-heading">step of the process.</span></h2></div><p>Good data work is collaborative. You stay close to the decisions, the scope, and the result.</p></div><div class="principle-grid"><article class="principle-card reveal"><span>01</span><h3>Listen before building</h3><p>Start with your goals, your current process, and the question that matters.</p></article><article class="principle-card reveal reveal-delay-sm"><span>02</span><h3>Keep the scope clear</h3><p>Agree on the deliverable, tools, timeline, and price before work begins.</p></article><article class="principle-card reveal reveal-delay"><span>03</span><h3>Make the result usable</h3><p>Leave you with a clear walkthrough and a practical next step.</p></article></div></section>
+          <section class="about-bottom section-wrap"><div><span class="eyebrow"><span class="eyebrow-dot"></span> MAKE THE FIRST MOVE SIMPLE</span><h2>Bring the question.<br />We’ll explore the data.</h2></div><a class="button button-primary" href="#contact" data-route="contact">Get in touch <span aria-hidden="true">↗</span></a></section>
+        </section>
+
+        <section class="page-view inner-page" data-page="pricing" aria-labelledby="pricing-title" hidden>
+          <div class="page-intro section-wrap"><div class="eyebrow"><span class="eyebrow-dot"></span> PRICING / A CLEAR PLACE TO BEGIN</div><h1 id="pricing-title">Straightforward<br /><span class="gradient-text">project ranges.</span></h1><p>Use these ranges as a starting point for a conversation. We’ll confirm the exact scope and price before beginning.</p></div>
+          <div class="pricing-wrap section-wrap">
+            <div class="pricing-table reveal">
+              <div class="price-row price-head"><span>Service</span><span>Price guide</span><span>Tools</span><span></span></div>
+              <div class="price-row"><span class="price-service">Excel dashboards</span><span class="price-amount">₹1,000–₹2,000</span><span class="price-tools">Excel · Google Sheets</span><a href="#contact" data-route="contact" aria-label="Ask about Excel dashboards">↗</a></div>
+              <div class="price-row"><span class="price-service">Power BI reports</span><span class="price-amount">₹2,000–₹5,000</span><span class="price-tools">Power BI</span><a href="#contact" data-route="contact" aria-label="Ask about Power BI reports">↗</a></div>
+              <div class="price-row"><span class="price-service">Data cleaning</span><span class="price-amount">₹500–₹1,500</span><span class="price-tools">Excel · Python (Pandas)</span><a href="#contact" data-route="contact" aria-label="Ask about data cleaning">↗</a></div>
+              <div class="price-row"><span class="price-service">Monthly reports</span><span class="price-amount">₹2,000 / month</span><span class="price-tools">Excel · PowerPoint</span><a href="#contact" data-route="contact" aria-label="Ask about monthly reports">↗</a></div>
+              <div class="price-row"><span class="price-service">Google Sheets automation</span><span class="price-amount">₹1,000–₹2,500</span><span class="price-tools">Sheets · Apps Script</span><a href="#contact" data-route="contact" aria-label="Ask about Sheets automation">↗</a></div>
+              <div class="price-row price-ai"><span class="price-service">AI / ML solutions</span><span class="price-amount">Let’s scope it</span><span class="price-tools">Based on your use case</span><a href="#contact" data-route="contact" aria-label="Ask about AI or machine learning">↗</a></div>
+            </div>
+            <p class="pricing-footnote">Price ranges are from the shared service guide. The final price depends on project scope and will be confirmed before work begins.</p>
+            <div class="pricing-note reveal"><div class="note-symbol">✦</div><div><h2>Not sure which service fits?</h2><p>Tell us what you’re trying to solve. We can discuss the best starting point before you commit to a project.</p></div><a class="text-link" href="#contact" data-route="contact">Talk it through <span aria-hidden="true">→</span></a></div>
+          </div>
+        </section>
+
+        <section class="page-view inner-page contact-page" data-page="contact" aria-labelledby="contact-title" hidden>
+          <div class="contact-layout section-wrap">
+            <div class="contact-copy reveal"><div class="eyebrow"><span class="eyebrow-dot"></span> CONTACT / YOUR NEXT MOVE</div><h1 id="contact-title">Let’s make your data <span class="gradient-text">make sense.</span></h1><p>Have a spreadsheet, a reporting challenge, or an idea for AI? Tell us what you’re working on and we’ll find a clear place to start.</p><a class="button button-primary contact-button" href="https://www.instagram.com/dataspark_solutions/" target="_blank" rel="noreferrer">Message DataSpark on Instagram <span aria-hidden="true">↗</span></a><p class="contact-small">A real person will get back to you.</p></div>
+            <aside class="contact-panel reveal reveal-delay"><span class="contact-panel-kicker">A GOOD FIRST MESSAGE CAN BE SIMPLE</span><div class="contact-prompt"><span>01</span><p>What are you trying to understand?</p></div><div class="contact-prompt"><span>02</span><p>Where does the data live today?</p></div><div class="contact-prompt"><span>03</span><p>What would a useful result look like?</p></div><div class="contact-panel-footer"><span class="status-dot"></span><span>START A CONVERSATION</span><span class="contact-panel-arrow">↗</span></div></aside>
+          </div>
+          <div class="contact-foot section-wrap"><a href="https://delicate-bugle-756.notion.site/DataSpark-Solutions-1de4049e95da805e9ee1d44b15682f4c" target="_blank" rel="noreferrer">Review the original service guide <span>↗</span></a><span>Instagram · @dataspark_solutions</span></div>
+        </section>
+      </main>
+
+      <footer class="site-footer section-wrap">
+        <a class="brand footer-brand" href="#home" data-route="home" aria-label="DataSpark Solutions, home"><img class="brand-symbol" src="assets/dataspark-symbol.svg" alt="" /><span class="brand-wordmark"><span>Data<span class="word-blue">Spark</span></span><small>Solutions</small></span></a>
+        <span class="footer-tagline">AI ANALYTICS · BUSINESS INTELLIGENCE</span>
+        <div class="footer-links"><a href="https://www.instagram.com/dataspark_solutions/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="#projects" data-route="projects">Projects</a><a href="#services" data-route="services">Services</a><span>© <span id="year"></span> DataSpark Solutions</span></div>
+      </footer>
+    </div>
+  </body>
+</html>

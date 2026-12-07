@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bars" x1="22" y1="92" x2="89" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#087DE8"/>
+      <stop offset=".48" stop-color="#08C9D6"/>
+      <stop offset="1" stop-color="#26F2A8"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="24" y1="62" x2="101" y2="17" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24C8FF"/>
+      <stop offset=".56" stop-color="#14F0C0"/>
+      <stop offset="1" stop-color="#83FFD7"/>
+    </linearGradient>
+    <filter id="neon" x="2" y="2" width="124" height="124" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3" result="glow"/>
+      <feComposite in="SourceGraphic" in2="glow" operator="over"/>
+    </filter>
+  </defs>
+  <g filter="url(#neon)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 96V71a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v25H20Z" fill="url(#bars)"/>
+    <path d="M43 96V57a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v39H43Z" fill="url(#bars)"/>
+    <path d="M66 96V43a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v53H66Z" fill="url(#bars)"/>
+    <path d="M89 96V28a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v68H89Z" fill="url(#bars)"/>
+    <path d="M14 103h98" stroke="#4ADFC7" stroke-opacity=".65" stroke-width="2"/>
+    <path d="M17 64c20-3 36-10 50-21 13-10 22-19 34-32" stroke="url(#arrow)" stroke-width="6"/>
+    <path d="m85 12 18-5-2 19" fill="url(#arrow)" stroke="url(#arrow)" stroke-width="2"/>
+    <path d="M22 74h10M45 60h10M68 46h10M91 31h10" stroke="#D7FFF4" stroke-opacity=".72" stroke-width="1.4"/>
+    <circle cx="17" cy="64" r="2.5" fill="#46E9FF"/>
+  </g>
+</svg>
