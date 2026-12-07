@@ -526,7 +526,7 @@ stage.addEventListener('keydown', event => {
 window.addEventListener('resize', resizeCrystal, { passive: true });
 resizeCrystal();
 
-/* Quiet animated particle field, with a brighter response near the pointer. */
+/* Animated stars and drifting faceted crystals react to the pointer. */
 const canvas = document.querySelector('#data-field');
 const context = canvas.getContext('2d');
 let fieldWidth = 0;
