@@ -11,12 +11,30 @@ Warning: fs was declared with const; use let for reassignable variables.
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=crystal-visible-20261207" />
-    <script>document.documentElement.classList.add('js');</script>
-    <script src="script.js?v=crystal-visible-20261207" defer></script>
+    <link rel="stylesheet" href="styles.css?v=ambient-crystals-20261207" />
+    <script>
+      document.documentElement.classList.add('js');
+      const crystalMotionRoot = document.documentElement;
+      window.addEventListener('pointermove', event => {
+        crystalMotionRoot.style.setProperty('--pointer-x', String((event.clientX / window.innerWidth - .5) * 22) + 'px');
+        crystalMotionRoot.style.setProperty('--pointer-y', String((event.clientY / window.innerHeight - .5) * 22) + 'px');
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => {
+        crystalMotionRoot.style.setProperty('--pointer-x', '0px');
+        crystalMotionRoot.style.setProperty('--pointer-y', '0px');
+      });
+    </script>
+    <script src="script.js?v=ambient-crystals-20261207" defer></script>
   </head>
   <body>
     <canvas class="data-field" id="data-field" aria-hidden="true"></canvas>
+    <div class="ambient-crystal-field" aria-hidden="true">
+      <svg class="ambient-crystal ambient-crystal--one" viewBox="0 0 100 120"><g stroke-linejoin="round" stroke-width="1.4"><path d="M50 4 87 27 80 76 50 112 20 76 13 27Z" fill="rgba(21,159,255,.08)" stroke="rgba(76,223,255,.68)"/><path d="M50 4 50 54 13 27Z" fill="rgba(24,245,192,.16)" stroke="rgba(76,223,255,.5)"/><path d="M50 4 87 27 50 54Z" fill="rgba(21,159,255,.18)" stroke="rgba(76,223,255,.52)"/><path d="M13 27 50 54 20 76Z" fill="rgba(27,194,222,.12)" stroke="rgba(76,223,255,.42)"/><path d="M87 27 80 76 50 54Z" fill="rgba(24,245,192,.11)" stroke="rgba(76,223,255,.4)"/><path d="M20 76 50 54 80 76 50 112Z" fill="rgba(21,159,255,.14)" stroke="rgba(76,223,255,.46)"/></g></svg>
+      <svg class="ambient-crystal ambient-crystal--two" viewBox="0 0 100 120"><g stroke-linejoin="round" stroke-width="1.4"><path d="M50 4 87 27 80 76 50 112 20 76 13 27Z" fill="rgba(21,159,255,.08)" stroke="rgba(76,223,255,.68)"/><path d="M50 4 50 54 13 27Z" fill="rgba(24,245,192,.16)" stroke="rgba(76,223,255,.5)"/><path d="M50 4 87 27 50 54Z" fill="rgba(21,159,255,.18)" stroke="rgba(76,223,255,.52)"/><path d="M13 27 50 54 20 76Z" fill="rgba(27,194,222,.12)" stroke="rgba(76,223,255,.42)"/><path d="M87 27 80 76 50 54Z" fill="rgba(24,245,192,.11)" stroke="rgba(76,223,255,.4)"/><path d="M20 76 50 54 80 76 50 112Z" fill="rgba(21,159,255,.14)" stroke="rgba(76,223,255,.46)"/></g></svg>
+      <svg class="ambient-crystal ambient-crystal--three" viewBox="0 0 100 120"><g stroke-linejoin="round" stroke-width="1.4"><path d="M50 4 87 27 80 76 50 112 20 76 13 27Z" fill="rgba(21,159,255,.08)" stroke="rgba(76,223,255,.68)"/><path d="M50 4 50 54 13 27Z" fill="rgba(24,245,192,.16)" stroke="rgba(76,223,255,.5)"/><path d="M50 4 87 27 50 54Z" fill="rgba(21,159,255,.18)" stroke="rgba(76,223,255,.52)"/><path d="M13 27 50 54 20 76Z" fill="rgba(27,194,222,.12)" stroke="rgba(76,223,255,.42)"/><path d="M87 27 80 76 50 54Z" fill="rgba(24,245,192,.11)" stroke="rgba(76,223,255,.4)"/><path d="M20 76 50 54 80 76 50 112Z" fill="rgba(21,159,255,.14)" stroke="rgba(76,223,255,.46)"/></g></svg>
+      <svg class="ambient-crystal ambient-crystal--four" viewBox="0 0 100 120"><g stroke-linejoin="round" stroke-width="1.4"><path d="M50 4 87 27 80 76 50 112 20 76 13 27Z" fill="rgba(21,159,255,.08)" stroke="rgba(76,223,255,.68)"/><path d="M50 4 50 54 13 27Z" fill="rgba(24,245,192,.16)" stroke="rgba(76,223,255,.5)"/><path d="M50 4 87 27 50 54Z" fill="rgba(21,159,255,.18)" stroke="rgba(76,223,255,.52)"/><path d="M13 27 50 54 20 76Z" fill="rgba(27,194,222,.12)" stroke="rgba(76,223,255,.42)"/><path d="M87 27 80 76 50 54Z" fill="rgba(24,245,192,.11)" stroke="rgba(76,223,255,.4)"/><path d="M20 76 50 54 80 76 50 112Z" fill="rgba(21,159,255,.14)" stroke="rgba(76,223,255,.46)"/></g></svg>
+      <svg class="ambient-crystal ambient-crystal--five" viewBox="0 0 100 120"><g stroke-linejoin="round" stroke-width="1.4"><path d="M50 4 87 27 80 76 50 112 20 76 13 27Z" fill="rgba(21,159,255,.08)" stroke="rgba(76,223,255,.68)"/><path d="M50 4 50 54 13 27Z" fill="rgba(24,245,192,.16)" stroke="rgba(76,223,255,.5)"/><path d="M50 4 87 27 50 54Z" fill="rgba(21,159,255,.18)" stroke="rgba(76,223,255,.52)"/><path d="M13 27 50 54 20 76Z" fill="rgba(27,194,222,.12)" stroke="rgba(76,223,255,.42)"/><path d="M87 27 80 76 50 54Z" fill="rgba(24,245,192,.11)" stroke="rgba(76,223,255,.4)"/><path d="M20 76 50 54 80 76 50 112Z" fill="rgba(21,159,255,.14)" stroke="rgba(76,223,255,.46)"/></g></svg>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-shell">
       <header class="site-header">
