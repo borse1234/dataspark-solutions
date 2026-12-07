@@ -1,4 +1,3 @@
-Warning: fs was declared with const; use let for reassignable variables.
 const root = document.documentElement;
 const themeToggle = document.querySelector('.theme-toggle');
 const themeLabel = themeToggle.querySelector('span');
@@ -526,13 +525,12 @@ stage.addEventListener('keydown', event => {
 window.addEventListener('resize', resizeCrystal, { passive: true });
 resizeCrystal();
 
-/* Animated stars and drifting faceted crystals react to the pointer. */
+/* Animated star particles react to the pointer. */
 const canvas = document.querySelector('#data-field');
 const context = canvas.getContext('2d');
 let fieldWidth = 0;
 let fieldHeight = 0;
 let particles = [];
-let backgroundCrystals = [];
 let pointer = { x: -1000, y: -1000 };
 let fieldFrame = 0;
 function resizeField() {
@@ -551,98 +549,9 @@ function resizeField() {
     r: Math.random() * 1.45 + .45,
     amber: Math.random() > .83
   }));
-  const crystalCount = Math.max(5, Math.min(11, Math.round((fieldWidth * fieldHeight) / 120000)));
-  backgroundCrystals = Array.from({ length: crystalCount }, () => ({
-    x: Math.random() * fieldWidth,
-    y: Math.random() * fieldHeight,
-    vx: (Math.random() - .5) * .19,
-    vy: (Math.random() - .5) * .16,
-    size: 26 + Math.random() * 34,
-    rotation: Math.random() * Math.PI * 2,
-    spin: (Math.random() - .5) * .008,
-    tilt: (Math.random() - .5) * .36,
-    hue: Math.random() > .5 ? 184 : 204,
-    phase: Math.random() * Math.PI * 2
-  }));
   drawField();
 }
-function drawBackgroundCrystal(crystal, time) {
-  if (!reducedMotion.matches) {
-    crystal.x += crystal.vx;
-    crystal.y += crystal.vy;
-    crystal.rotation += crystal.spin;
-    if (crystal.x < -crystal.size * 2) crystal.x = fieldWidth + crystal.size * 2;
-    if (crystal.x > fieldWidth + crystal.size * 2) crystal.x = -crystal.size * 2;
-    if (crystal.y < -crystal.size * 2) crystal.y = fieldHeight + crystal.size * 2;
-    if (crystal.y > fieldHeight + crystal.size * 2) crystal.y = -crystal.size * 2;
-  }
-  const hasPointer = pointer.x >= 0 && pointer.x <= fieldWidth && pointer.y >= 0 && pointer.y <= fieldHeight;
-  const cursorX = hasPointer ? (pointer.x / fieldWidth - .5) : 0;
-  const cursorY = hasPointer ? (pointer.y / fieldHeight - .5) : 0;
-  const cx = crystal.x + cursorX * 19;
-  const cy = crystal.y + cursorY * 15 + Math.sin(time * .0007 + crystal.phase) * 3;
-  const size = crystal.size * (1 + Math.sin(time * .001 + crystal.phase) * .035);
-  const yaw = crystal.rotation + cursorX * .12;
-  const pitch = crystal.tilt - cursorY * .1;
-  const sides = 6;
-  const points = [{ x: 0, y: -1, z: 0 }];
-  for (let i = 0; i < sides; i++) {
-    const angle = i * Math.PI * 2 / sides + Math.PI / 6;
-    points.push({ x: Math.cos(angle), y: 0, z: Math.sin(angle) });
-  }
-  points.push({ x: 0, y: 1, z: 0 });
-  const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-  const cosX = Math.cos(pitch), sinX = Math.sin(pitch);
-  const projected = points.map(point => {
-    const rx = point.x * cosY + point.z * sinY;
-    const rz = -point.x * sinY + point.z * cosY;
-    const ry = point.y * cosX - rz * sinX;
-    const z = point.y * sinX + rz * cosX;
-    const perspective = 3.2 / (3.2 - z * .55);
-    return { x: cx + rx * size * .72 * perspective, y: cy + ry * size * perspective, z };
-  });
-  const faces = [];
-  for (let i = 0; i < sides; i++) {
-    const next = (i + 1) % sides + 1;
-    faces.push([0, i + 1, next], [sides + 1, next, i + 1]);
-  }
-  const light = { x: -.42, y: -.58, z: .7 };
-  const lightLength = Math.hypot(light.x, light.y, light.z);
-  light.x /= lightLength; light.y /= lightLength; light.z /= lightLength;
-  const rendered = faces.map(face => {
-    const [a, b, c] = face.map(index => projected[index]);
-    const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
-    const vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
-    let nx = uy * vz - uz * vy;
-    let ny = uz * vx - ux * vz;
-    let nz = ux * vy - uy * vx;
-    const length = Math.hypot(nx, ny, nz) || 1;
-    nx /= length; ny /= length; nz /= length;
-    const diffuse = Math.max(0, nx * light.x + ny * light.y + nz * light.z);
-    return { points: [a, b, c], depth: (a.z + b.z + c.z) / 3, diffuse, nz };
-  }).sort((a, b) => a.depth - b.depth);
-  const nearby = hasPointer ? Math.max(0, 1 - Math.hypot(pointer.x - crystal.x, pointer.y - crystal.y) / 230) : 0;
-  const color = crystal.hue;
-  const ctx = context;
-  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * 2.2);
-  glow.addColorStop(0, `hsla(${color},100%,68%,${.09 + nearby * .12})`);
-  glow.addColorStop(1, `hsla(${color},100%,55%,0)`);
-  ctx.fillStyle = glow;
-  ctx.beginPath(); ctx.arc(cx, cy, size * 2.2, 0, Math.PI * 2); ctx.fill();
-  rendered.forEach(face => {
-    ctx.beginPath();
-    ctx.moveTo(face.points[0].x, face.points[0].y);
-    ctx.lineTo(face.points[1].x, face.points[1].y);
-    ctx.lineTo(face.points[2].x, face.points[2].y);
-    ctx.closePath();
-    const opacity = face.nz > 0 ? .2 + face.diffuse * .16 + nearby * .11 : .075 + nearby * .05;
-    ctx.fillStyle = `hsla(${color + Math.max(0, face.nz) * 13},98%,${43 + face.diffuse * 34}%,${opacity})`;
-    ctx.fill();
-    ctx.strokeStyle = `hsla(${color + 8},100%,82%,${.28 + face.diffuse * .2 + nearby * .2})`;
-    ctx.lineWidth = .9;
-    ctx.stroke();
-  });
-}
+
 function drawField() {
   context.clearRect(0, 0, fieldWidth, fieldHeight);
   const maxLink = fieldWidth < 680 ? 82 : 112;
@@ -701,8 +610,6 @@ function drawField() {
       context.stroke();
     }
   });
-  const now = performance.now();
-  backgroundCrystals.forEach(crystal => drawBackgroundCrystal(crystal, now));
   if (!reducedMotion.matches) fieldFrame = requestAnimationFrame(drawField);
 }
 window.addEventListener('pointermove', event => { pointer = { x: event.clientX, y: event.clientY }; }, { passive: true });
